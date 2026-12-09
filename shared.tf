@@ -5,7 +5,12 @@ provider "aws" {
   }
 }
 
-data "aws_availability_zones" "available" {}
+data "aws_availability_zones" "available" {
+  filter {
+    name   = "zone-name"
+    values = ["${local.region}a", "${local.region}b", "${local.region}c"]
+  }
+}
 
 data "aws_caller_identity" "current" {}
 
@@ -118,6 +123,8 @@ module "vpc" {
 
   enable_ipv6                                   = true
   public_subnet_assign_ipv6_address_on_creation = true
+  public_subnet_enable_dns64                    = false
+  private_subnet_enable_dns64                   = false
 
   public_subnet_ipv6_prefixes  = [0, 1, 2]
   private_subnet_ipv6_prefixes = [3, 4, 5]

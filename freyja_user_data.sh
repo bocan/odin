@@ -92,7 +92,7 @@ echo '{
 
 systemctl start docker
 
-echo "sudo su -" > ~admin/.profile
+echo "sudo -i" > ~admin/.profile
 
 echo '1 * * * * docker system prune -f
 0 0 * * * journalctl --vacuum-time=1d

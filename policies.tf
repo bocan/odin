@@ -101,11 +101,27 @@ resource "aws_iam_policy" "route53_policy" {
       {
         "Effect" : "Allow",
         "Action" : [
-          "route53:ListHostedZones",
-          "route53:ListHostedZonesByName",
           "route53:ListResourceRecordSets",
-          "route53:GetChange",
           "route53:ListTagsForResource"
+        ],
+        "Resource" : [
+          "arn:aws:route53:::hostedzone/*"
+        ]
+      },
+      {
+        "Effect" : "Allow",
+        "Action" : [
+          "route53:GetChange"
+        ],
+        "Resource" : [
+          "arn:aws:route53:::change/*"
+        ]
+      },
+      {
+        "Effect" : "Allow",
+        "Action" : [
+          "route53:ListHostedZones",
+          "route53:ListHostedZonesByName"
         ],
         "Resource" : [
           "*"

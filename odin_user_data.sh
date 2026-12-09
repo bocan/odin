@@ -59,7 +59,7 @@ echo '{
 
 systemctl start docker
 
-echo "sudo su -" > ~admin/.profile
+echo "sudo -i" > ~admin/.profile
 
 echo '*/15 * * * * docker exec --user www-data php /usr/local/bin/php /var/www/chris.funderburg.me/ttrss/update.php --feeds
 */31 * * * * docker exec --user 1000 php /usr/local/bin/php /var/www/chris.funderburg.me/nextcloud/cron.php

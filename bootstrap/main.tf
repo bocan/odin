@@ -4,6 +4,10 @@ provider "aws" {
 
 resource "aws_s3_bucket" "terraform_state" {
   bucket = "odin-tfstate"
+  #checkov:skip=CKV_AWS_18:I don't want yet another bucket for logging.
+  #checkov:skip=CKV_AWS_144:No need for cross-region replication for a state bucket.
+  #checkov:skip=CKV2_AWS_61:Versioned state must not expire.
+  #checkov:skip=CKV2_AWS_62:Nothing needs to react to state changes.
 
   lifecycle {
     prevent_destroy = true
